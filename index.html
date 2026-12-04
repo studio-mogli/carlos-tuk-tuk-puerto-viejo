@@ -1,0 +1,1529 @@
+<!--
+==========================================================================
+  Engineered by Studio Mogli — https://studiomogli.com
+  Project: Carlos Tuk Tuk Taxi Puerto Viejo
+==========================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="generator" content="Studio Mogli" />
+  <meta name="theme-color" content="#0E1713" />
+  <title>Carlos Tuk Tuk Taxi Puerto Viejo | Fast &amp; Safe Rides · Plate #705838</title>
+  <meta name="description" content="Fast, safe, and affordable tuk tuk taxi rides in Puerto Viejo de Talamanca, Costa Rica. 4.9 stars on Google. Surfboard roof racks, ~3-min WhatsApp replies, and late-night rides until midnight Fri & Sat." />
+
+  <!-- Typography: Outfit + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jungle: {
+              DEFAULT: '#0E1713',
+              light: '#16241E',
+              emerald: '#10B981'
+            },
+            cream: '#FAF8F2',
+            surface: '#FFFFFF',
+            borderwarm: '#E5E2D8',
+            tuktuk: {
+              DEFAULT: '#FACC15',
+              dark: '#EAB308',
+              soft: '#FEF9C3'
+            },
+            whatsapp: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            },
+            heart: '#E11D48'
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Media touch-callout & drag protection */
+    .media-protected,
+    .media-protected img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Atmospheric Jungle Hero backdrop */
+    .jungle-hero-bg {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.16), transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(250, 204, 21, 0.10), transparent 48%),
+        linear-gradient(180deg, #0E1713 0%, #12201A 100%);
+    }
+
+    /* Subtle live status pulse */
+    @keyframes emeraldPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .animate-live-dot {
+      animation: emeraldPulse 1.8s infinite;
+    }
+
+    /* Root-Level Portal Backdrop (Strictly Below Sheets, Above Page & Sticky Bar) */
+    #sm-overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(14, 23, 19, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    #sm-overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Root-Level Portal Picker Sheets (Mobile Bottom Sheet < 768px) */
+    .sm-portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .sm-portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Desktop Centered Modal (>= 768px) */
+    @media (min-width: 768px) {
+      .sm-portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 440px;
+        max-height: 88vh;
+        border-radius: 16px;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.97);
+      }
+
+      .sm-portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Active trigger state */
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #EAB308;
+      background-color: #FFFFFF;
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Sticky mobile bar safe-area padding */
+    .mobile-bar-safe {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-jungle font-sans antialiased selection:bg-tuktuk/40 selection:text-jungle overflow-x-hidden">
+  <!-- ======================================================================
+       1. Sticky Top Bar (z-40)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-jungle/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="flex flex-col leading-none min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-tuktuk rounded-md">
+        <span class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-white text-sm sm:text-base tracking-wide uppercase whitespace-nowrap">TUK TUK CARLOS</span>
+          <span class="bg-tuktuk text-jungle font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] tracking-wider shrink-0">705838</span>
+        </span>
+        <span class="text-[11px] font-medium text-jungle-emerald tracking-wide mt-1 whitespace-nowrap">Puerto Viejo · Costa Rica</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.12em] text-white/75" aria-label="Primary navigation">
+        <a href="#fares" data-i18n="nav_fares" class="hover:text-tuktuk transition-colors">Day Fares</a>
+        <a href="#routes" data-i18n="nav_routes" class="hover:text-tuktuk transition-colors">Routes</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="hover:text-tuktuk transition-colors">Reviews</a>
+        <a href="#hours" data-i18n="nav_hours" class="hover:text-tuktuk transition-colors">Hours &amp; Map</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Bold ES | EN Toggle -->
+        <div class="inline-flex items-center bg-white/10 border border-white/15 rounded-lg p-0.5" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-lang-es" onclick="StudioMogli.setLanguage('es', true)" aria-pressed="false" class="px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white">ES</button>
+          <button type="button" id="btn-lang-en" onclick="StudioMogli.setLanguage('en', true)" aria-pressed="true" class="px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors bg-tuktuk text-jungle">EN</button>
+        </div>
+
+        <!-- Compact Emerald WhatsApp Pill -->
+        <a href="https://wa.me/50661944717" data-wa-type="general" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Carlos" class="inline-flex items-center justify-center gap-1.5 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.98] text-white text-xs font-bold px-3 sm:px-4 py-2 rounded-full transition shadow-sm">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. Pura Vida Hero + Instant Ride Request Card (relative z-10 pb-12 lg:pb-20)
+       ====================================================================== -->
+  <section id="top" class="relative z-10 jungle-hero-bg text-white pt-8 pb-12 sm:pt-12 lg:pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column: Trust Pill, Headline & Real Tuk-Tuk Photo -->
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2.5 mb-5">
+            <a href="https://maps.app.goo.gl/YozomTrSTTM9w2rj6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-tuktuk/40 rounded-full px-3.5 py-1.5 text-xs font-semibold transition">
+              <span class="text-tuktuk tracking-tight" aria-hidden="true">★★★★★</span>
+              <span class="text-white" data-i18n="hero_trust_pill">4.9 / 5.0 · 83 Google Reviews</span>
+            </a>
+            <span class="inline-flex items-center gap-1.5 bg-jungle-emerald/15 border border-jungle-emerald/35 text-jungle-emerald rounded-full px-3 py-1.5 font-mono text-[11px] font-bold">
+              <span class="w-2 h-2 rounded-full bg-jungle-emerald animate-live-dot"></span>
+              <span data-i18n="hero_reply_pill">~3 MIN REPLY</span>
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-[34px] sm:text-[48px] lg:text-[54px] leading-[1.05] tracking-tight text-white" data-i18n="hero_headline">
+            Fast, Safe Tuk Tuk Rides in <span class="text-tuktuk">Puerto Viejo.</span>
+          </h1>
+
+          <p class="mt-4 text-[15px] sm:text-base text-white/80 leading-relaxed max-w-xl" data-i18n="hero_subheadline">
+            Replies in ~3 minutes on WhatsApp. Surfboard roof racks, backup drivers on standby, and late-night rides until midnight Fri &amp; Sat.
+          </p>
+
+          <!-- Real Tuk-Tuk Hero Showcase -->
+          <div class="media-protected relative mt-6 rounded-2xl overflow-hidden border border-white/15 bg-jungle-light shadow-xl" data-media-guard>
+            <div class="relative aspect-[16/10] w-full flex items-center justify-center overflow-hidden">
+              <img src="tuk-hero.jpg" alt="Carlos Tuk Tuk Taxi Puerto Viejo — Plate 705838" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+              <!-- Yellow & Black Tuk-Tuk SVG Fallback -->
+              <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-jungle-light" aria-hidden="true">
+                <svg class="w-full max-w-[230px] h-auto mb-3" viewBox="0 0 240 120" fill="none">
+                  <path d="M42 86h156" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                  <path d="M54 84V42c0-11 9-20 20-20h88c13 0 24 10 26 23l6 39H54z" fill="#18221D" stroke="#FACC15" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M138 22h24c12 0 22 9 25 21l4 20h-53V22z" fill="#FACC15"/>
+                  <rect x="148" y="30" width="28" height="22" rx="4" fill="#0E1713"/>
+                  <rect x="64" y="32" width="64" height="24" rx="4" fill="#0E1713" stroke="#FACC15" stroke-width="1.5"/>
+                  <circle cx="80" cy="86" r="13" fill="#0E1713" stroke="#FACC15" stroke-width="3"/>
+                  <circle cx="80" cy="86" r="4" fill="#FACC15"/>
+                  <circle cx="174" cy="86" r="13" fill="#0E1713" stroke="#FACC15" stroke-width="3"/>
+                  <circle cx="174" cy="86" r="4" fill="#FACC15"/>
+                </svg>
+                <span class="inline-block bg-tuktuk text-jungle font-mono text-xs font-bold px-2.5 py-1 rounded tracking-widest">PLATE #705838</span>
+                <span class="text-xs text-white/70 mt-2">Carlos Tuk Tuk Taxi · Puerto Viejo</span>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-jungle/70 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                <span class="bg-tuktuk text-jungle font-mono text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider shadow">PLATE #705838</span>
+                <span class="bg-jungle/85 backdrop-blur-sm border border-white/15 text-white font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md" data-i18n="hero_photo_tag">HOT ROCKS · STREET 217</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Quick-Ride Request Card -->
+        <div class="lg:col-span-5">
+          <form id="quick-ride-form" class="bg-surface text-jungle rounded-2xl border border-borderwarm p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-borderwarm">
+              <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="card_eyebrow">DIRECT WHATSAPP DISPATCH</p>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-jungle mt-0.5" data-i18n="card_title">Request Your Tuk Tuk</h2>
+              </div>
+              <span class="bg-tuktuk-soft border border-tuktuk text-jungle font-mono text-[11px] font-bold px-2 py-1 rounded-md shrink-0">#705838</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Custom Destination Picker Trigger -->
+              <div>
+                <span id="label-route" class="block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-jungle/70 mb-1.5" data-i18n="form_route_label">DESTINATION / ROUTE</span>
+                <button
+                  type="button"
+                  id="trigger-route"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-route-sheet"
+                  aria-labelledby="label-route trigger-route"
+                  onclick="StudioMogli.openPicker('route')"
+                  class="picker-trigger w-full min-h-[50px] flex items-center justify-between gap-2 bg-cream hover:bg-surface border border-borderwarm hover:border-tuktuk-dark rounded-xl px-3.5 py-2.5 text-left transition"
+                >
+                  <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span id="route-display-tag" class="bg-jungle text-tuktuk font-mono text-[10px] font-bold px-2 py-1 rounded-md shrink-0">₡2,000</span>
+                    <span id="route-display-text" class="text-sm font-bold text-jungle truncate">Playa Cocles / Selina</span>
+                  </span>
+                  <svg class="picker-chevron w-4 h-4 text-jungle/60 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Custom Passengers & Gear Picker Trigger -->
+              <div>
+                <span id="label-pax" class="block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-jungle/70 mb-1.5" data-i18n="form_pax_label">PASSENGERS &amp; GEAR</span>
+                <button
+                  type="button"
+                  id="trigger-pax"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-pax-sheet"
+                  aria-labelledby="label-pax trigger-pax"
+                  onclick="StudioMogli.openPicker('pax')"
+                  class="picker-trigger w-full min-h-[50px] flex items-center justify-between gap-2 bg-cream hover:bg-surface border border-borderwarm hover:border-tuktuk-dark rounded-xl px-3.5 py-2.5 text-left transition"
+                >
+                  <span id="pax-display-text" class="text-sm font-bold text-jungle truncate">1–2 Passengers</span>
+                  <svg class="picker-chevron w-4 h-4 text-jungle/60 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Custom Date Picker Trigger -->
+              <div>
+                <span id="label-date" class="block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-jungle/70 mb-1.5" data-i18n="form_date_label">Date (Optional)</span>
+                <button
+                  type="button"
+                  id="trigger-date"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-date-sheet"
+                  aria-labelledby="label-date trigger-date"
+                  onclick="StudioMogli.openPicker('date')"
+                  class="picker-trigger w-full min-h-[50px] flex items-center justify-between gap-2 bg-cream hover:bg-surface border border-borderwarm hover:border-tuktuk-dark rounded-xl px-3.5 py-2.5 text-left transition"
+                >
+                  <span id="date-display-text" class="text-sm font-medium text-jungle/60 truncate">Select date</span>
+                  <svg class="w-4 h-4 text-jungle-emerald shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Primary Emerald WhatsApp CTA -->
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.99] text-white font-bold text-[15px] py-3.5 px-5 rounded-xl shadow-md transition">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+                </svg>
+                <span data-i18n="form_cta">Request Tuk Tuk on WhatsApp →</span>
+              </button>
+
+              <p class="text-center text-xs text-jungle/65" data-i18n="form_note">
+                Direct to Carlos (+506 6194 4717) · Instant confirmation
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. Key Trust & Speed Strip (relative z-20 mt-0 pt-6 pb-8 — Zero Overlap)
+       ====================================================================== -->
+  <section class="relative z-20 mt-0 pt-6 pb-8 sm:pt-10 sm:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-surface border border-borderwarm rounded-2xl p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-jungle text-tuktuk flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-jungle" data-i18n="trust_1_title">~3-Min WhatsApp Reply</h3>
+            <p class="text-xs text-jungle/70 leading-relaxed mt-1" data-i18n="trust_1_desc">Direct chat with Carlos for fast, uncomplicated pickup coordination.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-2xl p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-jungle text-jungle-emerald flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-jungle" data-i18n="trust_2_title">Backup Crew Ready</h3>
+            <p class="text-xs text-jungle/70 leading-relaxed mt-1" data-i18n="trust_2_desc">If Carlos is on a ride, a trusted driver picks you up right away.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-2xl p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-tuktuk text-jungle flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-jungle" data-i18n="trust_3_title">Surfboard Roof Racks</h3>
+            <p class="text-xs text-jungle/70 leading-relaxed mt-1" data-i18n="trust_3_desc">Carry up to 4 surfboards straight to Cocles, Playa Negra, or Punta Uva.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-borderwarm rounded-2xl p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-jungle text-tuktuk flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-jungle" data-i18n="trust_4_title">Late-Night Safe Rides</h3>
+            <p class="text-xs text-jungle/70 leading-relaxed mt-1" data-i18n="trust_4_desc">Open until 12:00 AM Fridays &amp; Saturdays from Hot Rocks / Street 217.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. Interactive "South Side Day Fares" Reference Table (6:00 AM – 8:45 PM)
+       ====================================================================== -->
+  <section id="fares" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="fares_eyebrow">ASOC. TUK TUK DEL CARIBE SUR · 6:00 AM – 8:45 PM</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jungle mt-1" data-i18n="fares_title">South Side Day Fares</h2>
+        </div>
+
+        <!-- Quick Fare Filter -->
+        <div class="w-full md:w-72 relative">
+          <input
+            type="text"
+            id="fare-search"
+            oninput="StudioMogli.filterFares(this.value)"
+            placeholder="Search beach or hotel..."
+            data-i18n-placeholder="fares_search_placeholder"
+            class="w-full bg-surface border border-borderwarm focus:border-jungle-emerald focus:outline-none rounded-xl pl-10 pr-4 py-2.5 text-sm text-jungle placeholder:text-jungle/45 transition"
+          />
+          <svg class="w-4 h-4 text-jungle/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-borderwarm rounded-2xl overflow-hidden shadow-sm">
+        <div id="fares-list" class="divide-y divide-borderwarm"></div>
+      </div>
+
+      <p class="mt-4 text-xs sm:text-sm text-jungle/70 flex items-start gap-2" data-i18n="fares_disclaimer">
+        <span class="text-tuktuk-dark font-bold shrink-0">★</span>
+        <span>Standard daytime reference fares (6:00 AM – 8:45 PM). Confirm exact fare &amp; late-night rates directly on WhatsApp.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. Popular Corridors & Real Tuk-Tuk Gallery
+       ====================================================================== -->
+  <section id="routes" class="py-12 sm:py-16 bg-surface border-y border-borderwarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="corridors_eyebrow">POPULAR PUERTO VIEJO CORRIDORS</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jungle mt-1" data-i18n="corridors_title">Beaches, Wildlife &amp; Nightlife</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Surf & Beach Runs -->
+        <article class="bg-cream border border-borderwarm rounded-2xl overflow-hidden flex flex-col">
+          <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+            <img src="tuk-surf.jpg" alt="Tuk Tuk carrying surfboards in Puerto Viejo" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+            <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-jungle-light" aria-hidden="true">
+              <span class="font-mono text-xs font-bold text-tuktuk tracking-widest">SURFBOARD RACK</span>
+              <span class="text-xs text-white/70 mt-1">Up to 4 Surfboards · Cocles &amp; Punta Uva</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-tuktuk text-jungle font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md" data-i18n="gal_1_badge">UP TO 4 BOARDS</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-jungle" data-i18n="gal_1_title">Surf &amp; Beach Runs</h3>
+              <p class="text-sm text-jungle/75 leading-relaxed mt-2" data-i18n="gal_1_desc">
+                Quick rides north to black-sand Playa Negra or south to Playa Cocles, Playa Chiquita, and Punta Uva with secure roof-rack surfboard straps.
+              </p>
+            </div>
+            <a href="https://wa.me/50661944717" data-wa-type="corridor" data-wa-key="surf" target="_blank" rel="noopener noreferrer" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition" data-i18n="gal_cta">
+              Book on WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Jaguar Rescue Center -->
+        <article class="bg-cream border border-borderwarm rounded-2xl overflow-hidden flex flex-col">
+          <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+            <img src="tuk-boards.jpg" alt="Carlos Tuk Tuk ready for morning tours" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+            <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-jungle-light" aria-hidden="true">
+              <span class="font-mono text-xs font-bold text-jungle-emerald tracking-widest">MORNING PICKUPS</span>
+              <span class="text-xs text-white/70 mt-1">Jaguar Rescue Center · 9:00 AM – 1:00 PM</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-jungle text-tuktuk font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md" data-i18n="gal_2_badge">PRE-SCHEDULE AM</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-jungle" data-i18n="gal_2_title">Jaguar Rescue Center &amp; Tours</h3>
+              <p class="text-sm text-jungle/75 leading-relaxed mt-2" data-i18n="gal_2_desc">
+                Reserve your morning drop-off and return pickup in advance for the 9:00 AM – 1:00 PM wildlife tours in Punta Cocles without waiting in the heat.
+              </p>
+            </div>
+            <a href="https://wa.me/50661944717" data-wa-type="corridor" data-wa-key="jaguar" target="_blank" rel="noopener noreferrer" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition" data-i18n="gal_cta">
+              Book on WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: MEPE Bus Stop & Late-Night Centro -->
+        <article class="bg-cream border border-borderwarm rounded-2xl overflow-hidden flex flex-col">
+          <div class="media-protected relative aspect-[16/10] bg-jungle-light overflow-hidden" data-media-guard>
+            <img src="tuk-clean.jpg" alt="Clean Piaggio Ape Tuk Tuk in Puerto Viejo" draggable="false" onerror="StudioMogli.showFallback(this)" class="w-full h-full object-cover object-center pointer-events-none" />
+            <div class="sm-img-fallback hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-jungle-light" aria-hidden="true">
+              <span class="font-mono text-xs font-bold text-tuktuk tracking-widest">MEPE &amp; CENTRO</span>
+              <span class="text-xs text-white/70 mt-1">Hot Rocks / Street 217 · Until 12:00 AM Fri &amp; Sat</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-jungle-emerald text-white font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md" data-i18n="gal_3_badge">FRI &amp; SAT · 12 AM</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-jungle" data-i18n="gal_3_title">MEPE Bus Stop &amp; Late-Night Centro</h3>
+              <p class="text-sm text-jungle/75 leading-relaxed mt-2" data-i18n="gal_3_desc">
+                Luggage-friendly pickups to and from the San José MEPE Bus Stop, plus safe late-night hops from Hot Rocks, restaurants, and bars until midnight.
+              </p>
+            </div>
+            <a href="https://wa.me/50661944717" data-wa-type="corridor" data-wa-key="mepe" target="_blank" rel="noopener noreferrer" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold uppercase tracking-wider py-3 px-4 rounded-xl transition" data-i18n="gal_cta">
+              Book on WhatsApp →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. Verified 4.9★ Traveler Reviews + Inclusive Safety Badges
+       ====================================================================== -->
+  <section id="reviews" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="reviews_eyebrow">VERIFIED GOOGLE REVIEWS</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-jungle mt-1" data-i18n="reviews_title">4.9 ★ Rated by Travelers</h2>
+        </div>
+        <a href="https://maps.app.goo.gl/YozomTrSTTM9w2rj6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-jungle hover:text-jungle-emerald transition-colors" data-i18n="reviews_link">
+          Read All 83 Reviews on Google Maps ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Verbatim Review 1: Carina Lischke -->
+        <article class="bg-surface border border-borderwarm rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-tuktuk-dark text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="font-mono text-[11px] font-semibold text-jungle/55">5.0 · Google</span>
+            </div>
+            <blockquote class="text-[15px] text-jungle/85 leading-relaxed">
+              "If you need a reliable and affordable tuktuk service in Puerto Viejo, then Carlos is the right choice for you! The conversation takes place via WhatsApp, which is really easy and uncomplicated. Carlos responds immediately and sends a driver. The tuktuks arrive quickly and took us safely from one place to another. Super nice and great service! Thank you Carlos, Pura Vida 🤙🌴🦥"
+            </blockquote>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderwarm flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-jungle">Carina Lischke</span>
+            <span class="font-mono text-[11px] text-jungle-emerald font-semibold" data-i18n="rev_verified">Verified Rider</span>
+          </div>
+        </article>
+
+        <!-- Verbatim Review 2: D Francis -->
+        <article class="bg-surface border border-borderwarm rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-tuktuk-dark text-sm tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="font-mono text-[11px] font-semibold text-jungle/55">5.0 · Google</span>
+            </div>
+            <blockquote class="text-[15px] text-jungle/85 leading-relaxed">
+              "Most reliable and affordable tuk tuk taxi service. Carlos is always on time and if he's not available he will send someone else to pick you up right away. Text him on WhatsApp and he will respond within 3 minutes. Do not hesitate to book with him!!!"
+            </blockquote>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderwarm flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-jungle">D Francis</span>
+            <span class="font-mono text-[11px] text-jungle-emerald font-semibold" data-i18n="rev_verified">Verified Rider</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tasteful Inclusive & Safety Strip -->
+      <div class="mt-6 bg-surface border border-borderwarm rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-semibold text-jungle/80">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-jungle-emerald"></span>
+          <span data-i18n="badge_wheelchair">Wheelchair-Accessible Seating</span>
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-tuktuk-dark"></span>
+          <span data-i18n="badge_lgbtq">LGBTQ+ Friendly</span>
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-jungle-emerald"></span>
+          <span data-i18n="badge_safe">Transgender Safe Space</span>
+        </span>
+        <span class="inline-flex items-center gap-2 font-mono text-jungle">
+          <span class="bg-tuktuk px-2 py-0.5 rounded text-[11px] font-bold">PLATE #705838</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. Hours, Location & Footer (pb-28 lg:pb-12 — Never Overlapped)
+       ====================================================================== -->
+  <footer id="hours" class="bg-jungle text-white pt-14 pb-28 lg:pt-16 lg:pb-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand & Hours -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-display font-extrabold text-xl tracking-wide uppercase text-white">TUK TUK CARLOS</span>
+              <span class="bg-tuktuk text-jungle font-mono text-xs font-bold px-2 py-0.5 rounded">705838</span>
+            </div>
+            <p class="text-sm text-white/70 mt-2 leading-relaxed" data-i18n="footer_about">
+              Official tuk tuk taxi service in Puerto Viejo de Talamanca, Costa Rica. Fast WhatsApp dispatch, surfboard racks, and trusted backup drivers.
+            </p>
+          </div>
+
+          <div class="bg-jungle-light border border-white/10 rounded-xl p-4 space-y-2 text-xs">
+            <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-tuktuk mb-2" data-i18n="hours_title">OPERATING HOURS</p>
+            <div class="flex justify-between text-white/80">
+              <span data-i18n="hours_mon_thu">Mon – Thu</span>
+              <span class="font-mono font-semibold">7:00 AM – 10:00 PM</span>
+            </div>
+            <div class="flex justify-between text-tuktuk font-semibold">
+              <span data-i18n="hours_fri">Friday (Late-Night)</span>
+              <span class="font-mono">7:00 AM – 12:00 AM</span>
+            </div>
+            <div class="flex justify-between text-tuktuk font-semibold">
+              <span data-i18n="hours_sat">Saturday (Late-Night)</span>
+              <span class="font-mono">8:00 AM – 12:00 AM</span>
+            </div>
+            <div class="flex justify-between text-white/80">
+              <span data-i18n="hours_sun">Sunday</span>
+              <span class="font-mono font-semibold">7:00 AM – 10:00 PM</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://wa.me/50661944717" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition" data-i18n="footer_wa_cta">
+              WhatsApp +506 6194 4717 →
+            </a>
+            <a href="https://maps.app.goo.gl/YozomTrSTTM9w2rj6" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-tuktuk hover:underline" data-i18n="footer_maps_cta">
+              Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Map & Base Landmark -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="footer_base_label">CENTRAL TOWN BASE</p>
+            <p class="text-sm font-semibold text-white mt-1">Hot Rocks, Street 217, Limón, Puerto Viejo de Talamanca, 70403, Costa Rica</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/15 bg-jungle-light h-56 sm:h-64">
+            <iframe
+              title="Carlos Tuk Tuk Taxi Puerto Viejo — Hot Rocks, Street 217"
+              src="https://www.google.com/maps?q=Hot+Rocks,+Puerto+Viejo+de+Talamanca,+Costa+Rica&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Studio Mogli Credit -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 text-center sm:text-left">
+        <p>© <span id="year"></span> Carlos Tuk Tuk Taxi Puerto Viejo. <span data-i18n="footer_rights">All rights reserved.</span></p>
+
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-tuktuk/60 text-white/80 hover:text-white transition">
+          <span data-i18n="credit_prefix">Made with</span>
+          <svg class="w-3.5 h-3.5 text-heart fill-current shrink-0" viewBox="0 0 24 24" role="img" aria-label="heart">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span data-i18n="credit_by">by</span>
+          <span class="font-mono font-bold text-tuktuk tracking-wide">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       8. Sticky Mobile Bottom Bar (lg:hidden, z-45)
+       ====================================================================== -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-[45] bg-jungle/95 backdrop-blur-md border-t border-white/15 px-4 pt-3 mobile-bar-safe">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="flex flex-col leading-tight">
+        <span class="font-mono text-xs font-bold text-tuktuk">4.9 ★ · #705838</span>
+        <span class="text-[11px] text-white/70" data-i18n="sticky_sub">~3 min reply · Puerto Viejo</span>
+      </div>
+      <a href="https://wa.me/50661944717" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.98] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition shrink-0">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+        </svg>
+        <span data-i18n="sticky_cta">WhatsApp Carlos</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ROOT-LEVEL PORTAL OVERLAYS (Direct Children of <body> — z-900 / z-1000)
+       ====================================================================== -->
+  <div id="sm-overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Destination Picker Portal Sheet -->
+  <div id="sm-route-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-route" class="sm-portal-sheet bg-surface border-t md:border border-borderwarm p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-borderwarm mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-borderwarm">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="sheet_eyebrow">TUK TUK CARLOS · #705838</p>
+        <h3 id="sheet-title-route" class="font-display font-bold text-lg text-jungle mt-0.5" data-i18n="form_route_label">DESTINATION / ROUTE</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-8 h-8 rounded-lg bg-cream border border-borderwarm hover:border-tuktuk-dark text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Passengers & Gear Picker Portal Sheet -->
+  <div id="sm-pax-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-pax" class="sm-portal-sheet bg-surface border-t md:border border-borderwarm p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-borderwarm mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-borderwarm">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="sheet_eyebrow">TUK TUK CARLOS · #705838</p>
+        <h3 id="sheet-title-pax" class="font-display font-bold text-lg text-jungle mt-0.5" data-i18n="form_pax_label">PASSENGERS &amp; GEAR</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-8 h-8 rounded-lg bg-cream border border-borderwarm hover:border-tuktuk-dark text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Calendar Picker Portal Sheet -->
+  <div id="sm-date-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-date" class="sm-portal-sheet bg-surface border-t md:border border-borderwarm p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-borderwarm mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-borderwarm">
+      <div>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-jungle-emerald" data-i18n="sheet_eyebrow">TUK TUK CARLOS · #705838</p>
+        <h3 id="sheet-title-date" class="font-display font-bold text-lg text-jungle mt-0.5" data-i18n="form_date_label">Date (Optional)</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-8 h-8 rounded-lg bg-cream border border-borderwarm hover:border-tuktuk-dark text-jungle inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-3.5">
+      <button type="button" id="cal-prev" onclick="StudioMogli.changeCalendarMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-lg bg-cream border border-borderwarm hover:border-tuktuk-dark disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center text-jungle transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <span id="cal-month-label" class="font-mono text-sm font-bold uppercase tracking-wider text-jungle"></span>
+      <button type="button" id="cal-next" onclick="StudioMogli.changeCalendarMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-lg bg-cream border border-borderwarm hover:border-tuktuk-dark inline-flex items-center justify-center text-jungle transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1.5 mb-2"></div>
+    <div id="cal-days" class="grid grid-cols-7 gap-1.5"></div>
+
+    <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-borderwarm">
+      <button type="button" onclick="StudioMogli.clearSelectedDate()" data-i18n="cal_clear" class="font-mono text-xs font-semibold uppercase tracking-wider text-jungle/60 hover:text-jungle px-3 py-2 rounded-lg transition">Clear</button>
+      <button type="button" onclick="StudioMogli.selectTodayDate()" data-i18n="cal_today" class="font-mono text-xs font-bold uppercase tracking-wider text-jungle bg-tuktuk hover:bg-tuktuk-dark px-4 py-2 rounded-lg transition">Today</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Studio Mogli Core Application Runtime
+       ====================================================================== -->
+  <script>
+    window.StudioMogli = (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c STUDIO MOGLI %c Engineered for Carlos Tuk Tuk Taxi Puerto Viejo — https://studiomogli.com ',
+          'background:#0E1713;color:#FACC15;font-weight:700;padding:4px 8px;border-radius:3px 0 0 3px;',
+          'background:#FAF8F2;color:#0E1713;padding:4px 8px;border:1px solid #E5E2D8;border-radius:0 3px 3px 0;'
+        );
+      } catch (_) {}
+
+      const WHATSAPP_BASE = 'https://wa.me/50661944717';
+      const STORAGE_KEY = 'pv_carlos_lang';
+
+      const SPANISH_TIMEZONES = new Set([
+        'America/Costa_Rica',
+        'America/Santo_Domingo',
+        'America/Mexico_City',
+        'Europe/Madrid',
+        'America/Bogota',
+        'America/Lima',
+        'America/Santiago',
+        'America/Argentina/Buenos_Aires',
+        'America/Caracas',
+        'America/Guatemala',
+        'America/Tegucigalpa',
+        'America/Managua',
+        'America/Panama',
+        'America/Havana',
+        'America/Puerto_Rico',
+        'America/Guayaquil',
+        'America/La_Paz',
+        'America/Asuncion',
+        'America/Montevideo',
+        'America/El_Salvador',
+        'Atlantic/Canary'
+      ]);
+
+      let currentLang = 'en';
+      let activePicker = null;
+      let selectedRoute = 'cocles';
+      let selectedPax = '1-2';
+      let selectedDate = null;
+      let fareSearchQuery = '';
+
+      const todayLocal = (function () {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      })();
+      let calViewYear = todayLocal.getFullYear();
+      let calViewMonth = todayLocal.getMonth();
+
+      const ROUTE_OPTIONS = [
+        { id: 'centro', tag: 'CENTRO', en: { label: 'Puerto Viejo Centro (Hot Rocks)', meta: 'In-town hops, bars & beachfront stays' }, es: { label: 'Puerto Viejo Centro (Hot Rocks)', meta: 'Viajes en el pueblo, bares y hospedajes' } },
+        { id: 'cocles', tag: '₡2,000', en: { label: 'Playa Cocles / Selina', meta: 'Surf beach & south-side hostels' }, es: { label: 'Playa Cocles / Selina', meta: 'Playa de surf y hostales al sur' } },
+        { id: 'negra', tag: 'NORTE', en: { label: 'Playa Negra', meta: 'Black-sand beach north of town' }, es: { label: 'Playa Negra', meta: 'Playa de arena negra al norte' } },
+        { id: 'jaguar', tag: '₡4,000', en: { label: 'Jaguar Rescue Center', meta: 'Morning wildlife tours (9 AM – 1 PM)' }, es: { label: 'Jaguar Rescue Center', meta: 'Tours de mañana (9 AM – 1 PM)' } },
+        { id: 'chiquita', tag: '₡4,000', en: { label: 'Playa Chiquita', meta: 'Quiet coves & boutique lodges' }, es: { label: 'Playa Chiquita', meta: 'Calas tranquilas y lodges boutique' } },
+        { id: 'punta_uva', tag: '₡5,000', en: { label: 'Punta Uva Beach', meta: 'Iconic turquoise bay & snorkeling' }, es: { label: 'Playa Punta Uva', meta: 'Bahía turquesa y snorkel' } },
+        { id: 'manzanillo', tag: '₡10,000', en: { label: 'Manzanillo Beach', meta: 'National Wildlife Refuge coastal trip' }, es: { label: 'Playa Manzanillo', meta: 'Viaje costero al Refugio de Vida Silvestre' } },
+        { id: 'mepe', tag: 'BUS', en: { label: 'MEPE Bus Stop', meta: 'San José bus terminal with luggage' }, es: { label: 'Parada de Bus MEPE', meta: 'Terminal hacia/desde San José con equipaje' } },
+        { id: 'custom', tag: 'CUSTOM', en: { label: 'Custom Pickup / Drop-off', meta: 'Share your exact hotel or pin on WhatsApp' }, es: { label: 'Otro Destino / Personalizado', meta: 'Envía tu hotel o ubicación por WhatsApp' } }
+      ];
+
+      const PAX_OPTIONS = [
+        { id: '1-2', badge: '1–2', en: { label: '1–2 Passengers', meta: 'Standard comfortable tuk tuk ride' }, es: { label: '1–2 Pasajeros', meta: 'Viaje estándar y cómodo en tuk tuk' } },
+        { id: '3', badge: '3 PAX', en: { label: '3 Passengers (Full Tuk Tuk)', meta: 'Full cabin capacity for friends' }, es: { label: '3 Pasajeros (Tuk Tuk Completo)', meta: 'Capacidad completa para amigos' } },
+        { id: 'surf', badge: 'SURF', en: { label: 'Passengers + Surfboards (Roof Rack)', meta: 'Carry up to 4 surfboards on top' }, es: { label: 'Pasajeros + Tablas de Surf (Rack)', meta: 'Hasta 4 tablas seguras en el techo' } },
+        { id: 'luggage', badge: 'BAGS', en: { label: 'Passengers + Luggage (MEPE Bus)', meta: 'Extra space for suitcases & backpacks' }, es: { label: 'Pasajeros + Equipaje (Bus MEPE)', meta: 'Espacio para maletas y mochilas' } }
+      ];
+
+      const SOUTH_SIDE_FARES = [
+        { id: 'f1', fare: '₡2,000', en: 'Selina / Playa Cocles', es: 'Selina / Playa Cocles' },
+        { id: 'f2', fare: '₡3,000', en: 'Super Cocles / Sol del Caribe', es: 'Super Cocles / Sol del Caribe' },
+        { id: 'f3', fare: '₡4,000', en: 'Jaguar Rescue Center / Playa Chiquita / Aguas Claras / Le Camaleón', es: 'Jaguar Rescue Center / Playa Chiquita / Aguas Claras / Le Camaleón' },
+        { id: 'f4', fare: '₡5,000', en: 'Punta Uva Beach / Hotel Eden / Satta Lodge', es: 'Playa Punta Uva / Hotel Eden / Satta Lodge' },
+        { id: 'f5', fare: '₡6,000', en: 'Arrecife Beach', es: 'Playa Arrecife' },
+        { id: 'f6', fare: '₡7,000', en: 'Playa Grande / Finca Valeria', es: 'Playa Grande / Finca Valeria' },
+        { id: 'f7', fare: '₡8,000', en: 'La Ceiba / Treevana', es: 'La Ceiba / Treevana' },
+        { id: 'f8', fare: '₡10,000', en: 'Manzanillo Beach', es: 'Playa Manzanillo' }
+      ];
+
+      const CALENDAR_I18N = {
+        en: {
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          shortMonths: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+          placeholder: 'Select date'
+        },
+        es: {
+          months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          shortMonths: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+          weekdays: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+          placeholder: 'Elegir fecha'
+        }
+      };
+
+      const I18N = {
+        en: {
+          nav_fares: 'Day Fares',
+          nav_routes: 'Routes',
+          nav_reviews: 'Reviews',
+          nav_hours: 'Hours & Map',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '4.9 / 5.0 · 83 Google Reviews',
+          hero_reply_pill: '~3 MIN REPLY',
+          hero_headline: 'Fast, Safe Tuk Tuk Rides in <span class="text-tuktuk">Puerto Viejo.</span>',
+          hero_subheadline: 'Replies in ~3 minutes on WhatsApp. Surfboard roof racks, backup drivers on standby, and late-night rides until midnight Fri &amp; Sat.',
+          hero_photo_tag: 'HOT ROCKS · STREET 217',
+
+          card_eyebrow: 'DIRECT WHATSAPP DISPATCH',
+          card_title: 'Request Your Tuk Tuk',
+          form_route_label: 'DESTINATION / ROUTE',
+          form_pax_label: 'PASSENGERS & GEAR',
+          form_date_label: 'Date (Optional)',
+          form_cta: 'Request Tuk Tuk on WhatsApp →',
+          form_note: 'Direct to Carlos (+506 6194 4717) · Instant confirmation',
+          sheet_eyebrow: 'TUK TUK CARLOS · #705838',
+          cal_clear: 'Clear',
+          cal_today: 'Today',
+
+          trust_1_title: '~3-Min WhatsApp Reply',
+          trust_1_desc: 'Direct chat with Carlos for fast, uncomplicated pickup coordination.',
+          trust_2_title: 'Backup Crew Ready',
+          trust_2_desc: 'If Carlos is on a ride, a trusted driver picks you up right away.',
+          trust_3_title: 'Surfboard Roof Racks',
+          trust_3_desc: 'Carry up to 4 surfboards straight to Cocles, Playa Negra, or Punta Uva.',
+          trust_4_title: 'Late-Night Safe Rides',
+          trust_4_desc: 'Open until 12:00 AM Fridays &amp; Saturdays from Hot Rocks / Street 217.',
+
+          fares_eyebrow: 'ASOC. TUK TUK DEL CARIBE SUR · 6:00 AM – 8:45 PM',
+          fares_title: 'South Side Day Fares',
+          fares_search_placeholder: 'Search beach or hotel...',
+          fares_cta: 'Book',
+          fares_empty: 'No matching stop found. Request any custom destination on WhatsApp.',
+          fares_disclaimer: '<span class="text-tuktuk-dark font-bold shrink-0">★</span><span>Standard daytime reference fares (6:00 AM – 8:45 PM). Confirm exact fare &amp; late-night rates directly on WhatsApp.</span>',
+
+          corridors_eyebrow: 'POPULAR PUERTO VIEJO CORRIDORS',
+          corridors_title: 'Beaches, Wildlife & Nightlife',
+          gal_1_badge: 'UP TO 4 BOARDS',
+          gal_1_title: 'Surf & Beach Runs',
+          gal_1_desc: 'Quick rides north to black-sand Playa Negra or south to Playa Cocles, Playa Chiquita, and Punta Uva with secure roof-rack surfboard straps.',
+          gal_2_badge: 'PRE-SCHEDULE AM',
+          gal_2_title: 'Jaguar Rescue Center & Tours',
+          gal_2_desc: 'Reserve your morning drop-off and return pickup in advance for the 9:00 AM – 1:00 PM wildlife tours in Punta Cocles without waiting in the heat.',
+          gal_3_badge: 'FRI & SAT · 12 AM',
+          gal_3_title: 'MEPE Bus Stop & Late-Night Centro',
+          gal_3_desc: 'Luggage-friendly pickups to and from the San José MEPE Bus Stop, plus safe late-night hops from Hot Rocks, restaurants, and bars until midnight.',
+          gal_cta: 'Book on WhatsApp →',
+
+          reviews_eyebrow: 'VERIFIED GOOGLE REVIEWS',
+          reviews_title: '4.9 ★ Rated by Travelers',
+          reviews_link: 'Read All 83 Reviews on Google Maps ↗',
+          rev_verified: 'Verified Rider',
+          badge_wheelchair: 'Wheelchair-Accessible Seating',
+          badge_lgbtq: 'LGBTQ+ Friendly',
+          badge_safe: 'Transgender Safe Space',
+
+          footer_about: 'Official tuk tuk taxi service in Puerto Viejo de Talamanca, Costa Rica. Fast WhatsApp dispatch, surfboard racks, and trusted backup drivers.',
+          hours_title: 'OPERATING HOURS',
+          hours_mon_thu: 'Mon – Thu',
+          hours_fri: 'Friday (Late-Night)',
+          hours_sat: 'Saturday (Late-Night)',
+          hours_sun: 'Sunday',
+          footer_wa_cta: 'WhatsApp +506 6194 4717 →',
+          footer_maps_cta: 'Google Maps ↗',
+          footer_base_label: 'CENTRAL TOWN BASE',
+          footer_rights: 'All rights reserved.',
+          credit_prefix: 'Made with',
+          credit_by: 'by',
+
+          sticky_sub: '~3 min reply · Puerto Viejo',
+          sticky_cta: 'WhatsApp Carlos'
+        },
+
+        es: {
+          nav_fares: 'Tarifas',
+          nav_routes: 'Rutas',
+          nav_reviews: 'Reseñas',
+          nav_hours: 'Horario y Mapa',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '4.9 / 5.0 · 83 Reseñas en Google',
+          hero_reply_pill: 'RESPUESTA ~3 MIN',
+          hero_headline: 'Tuk Tuk Rápido y Seguro en <span class="text-tuktuk">Puerto Viejo.</span>',
+          hero_subheadline: 'Respuestas en ~3 minutos por WhatsApp. Racks de techo para tablas de surf, choferes de apoyo listos y viajes nocturnos hasta medianoche vie y sáb.',
+          hero_photo_tag: 'HOT ROCKS · CALLE 217',
+
+          card_eyebrow: 'DESPACHO DIRECTO POR WHATSAPP',
+          card_title: 'Pide Tu Tuk Tuk',
+          form_route_label: 'DESTINO / RUTA',
+          form_pax_label: 'PASAJEROS Y EQUIPAJE',
+          form_date_label: 'Fecha (Opcional)',
+          form_cta: 'Pedir Tuk Tuk por WhatsApp →',
+          form_note: 'Directo con Carlos (+506 6194 4717) · Confirmación inmediata',
+          sheet_eyebrow: 'TUK TUK CARLOS · #705838',
+          cal_clear: 'Borrar',
+          cal_today: 'Hoy',
+
+          trust_1_title: 'Respuesta en ~3 Min',
+          trust_1_desc: 'Chat directo con Carlos para coordinar tu recogida sin complicaciones.',
+          trust_2_title: 'Equipo de Apoyo Listo',
+          trust_2_desc: 'Si Carlos está en un viaje, envía de inmediato a un chofer de confianza.',
+          trust_3_title: 'Racks para Tablas de Surf',
+          trust_3_desc: 'Lleva hasta 4 tablas directo a Cocles, Playa Negra o Punta Uva.',
+          trust_4_title: 'Viajes Nocturnos Seguros',
+          trust_4_desc: 'Abierto hasta las 12:00 AM viernes y sábados desde Hot Rocks / Calle 217.',
+
+          fares_eyebrow: 'ASOC. TUK TUK DEL CARIBE SUR · 6:00 AM – 8:45 PM',
+          fares_title: 'Tarifas Diurnas Lado Sur',
+          fares_search_placeholder: 'Buscar playa u hotel...',
+          fares_cta: 'Pedir',
+          fares_empty: 'No se encontró ese destino. Pide cualquier ruta personalizada por WhatsApp.',
+          fares_disclaimer: '<span class="text-tuktuk-dark font-bold shrink-0">★</span><span>Tarifas diurnas de referencia (6:00 AM – 8:45 PM). Confirma la tarifa exacta y horario nocturno directamente por WhatsApp.</span>',
+
+          corridors_eyebrow: 'RUTAS POPULARES EN PUERTO VIEJO',
+          corridors_title: 'Playas, Fauna y Vida Nocturna',
+          gal_1_badge: 'HASTA 4 TABLAS',
+          gal_1_title: 'Viajes de Surf y Playas',
+          gal_1_desc: 'Traslados rápidos al norte a Playa Negra o al sur a Playa Cocles, Playa Chiquita y Punta Uva con amarre seguro para tus tablas en el techo.',
+          gal_2_badge: 'RESERVA EN LA MAÑANA',
+          gal_2_title: 'Jaguar Rescue Center y Tours',
+          gal_2_desc: 'Reserva con anticipación tu ida y vuelta para los tours de mañana (9:00 AM – 1:00 PM) en Punta Cocles sin esperar bajo el sol.',
+          gal_3_badge: 'VIE Y SÁB · 12 AM',
+          gal_3_title: 'Parada Bus MEPE y Centro Nocturno',
+          gal_3_desc: 'Recogidas con equipaje hacia/desde la parada de buses MEPE a San José, y viajes seguros desde Hot Rocks, restaurantes y bares hasta medianoche.',
+          gal_cta: 'Pedir por WhatsApp →',
+
+          reviews_eyebrow: 'RESEÑAS VERIFICADAS EN GOOGLE',
+          reviews_title: '4.9 ★ Calificado por Viajeros',
+          reviews_link: 'Ver las 83 Reseñas en Google Maps ↗',
+          rev_verified: 'Viajero Verificado',
+          badge_wheelchair: 'Asientos Accesibles',
+          badge_lgbtq: 'Amigable con LGBTQ+',
+          badge_safe: 'Espacio Seguro Transgénero',
+
+          footer_about: 'Servicio oficial de taxi tuk tuk en Puerto Viejo de Talamanca, Costa Rica. Despacho rápido por WhatsApp, racks de surf y choferes de apoyo.',
+          hours_title: 'HORARIO DE ATENCIÓN',
+          hours_mon_thu: 'Lun – Jue',
+          hours_fri: 'Viernes (Nocturno)',
+          hours_sat: 'Sábado (Nocturno)',
+          hours_sun: 'Domingo',
+          footer_wa_cta: 'WhatsApp +506 6194 4717 →',
+          footer_maps_cta: 'Google Maps ↗',
+          footer_base_label: 'BASE EN EL CENTRO',
+          footer_rights: 'Todos los derechos reservados.',
+          credit_prefix: 'Hecho con',
+          credit_by: 'por',
+
+          sticky_sub: 'Respuesta ~3 min · Puerto Viejo',
+          sticky_cta: 'WhatsApp Carlos'
+        }
+      };
+
+      const WA_TEMPLATES = {
+        general: {
+          en: 'Hi Carlos! I found Carlos Tuk Tuk Taxi Puerto Viejo online and need a ride. Pickup & Destination:',
+          es: '¡Hola Carlos! Vi la página de Carlos Tuk Tuk Taxi Puerto Viejo y necesito un viaje. Ubicación y destino:'
+        },
+        corridors: {
+          surf: {
+            en: 'Hi Carlos! I need a tuk tuk for a Surf & Beach run (Cocles / Playa Negra / Punta Uva) with surfboards.',
+            es: '¡Hola Carlos! Necesito un tuk tuk para un viaje a la playa (Cocles / Playa Negra / Punta Uva) con tablas de surf.'
+          },
+          jaguar: {
+            en: 'Hi Carlos! I would like to pre-schedule a morning tuk tuk pickup for the Jaguar Rescue Center.',
+            es: '¡Hola Carlos! Quisiera reservar con anticipación un tuk tuk en la mañana para el Jaguar Rescue Center.'
+          },
+          mepe: {
+            en: 'Hi Carlos! I need a tuk tuk pickup for the MEPE Bus Stop / Puerto Viejo Centro.',
+            es: '¡Hola Carlos! Necesito un tuk tuk para la parada del Bus MEPE / Puerto Viejo Centro.'
+          }
+        }
+      };
+
+      function getStoredLang() {
+        try {
+          const val = window.localStorage.getItem(STORAGE_KEY);
+          return val === 'en' || val === 'es' ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveStoredLang(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (_) {}
+      }
+
+      function detectInitialLanguage() {
+        const saved = getStoredLang();
+        if (saved) return saved;
+
+        try {
+          const primary = (
+            (Array.isArray(navigator.languages) && navigator.languages.length > 0 && navigator.languages[0]) ||
+            navigator.language ||
+            ''
+          ).trim().toLowerCase();
+
+          if (primary) {
+            return primary.startsWith('es') ? 'es' : 'en';
+          }
+        } catch (_) {}
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz && SPANISH_TIMEZONES.has(tz)) return 'es';
+        } catch (_) {}
+
+        return 'en';
+      }
+
+      function formatWhatsAppMessage(enText, esText, lang) {
+        return lang === 'es' ? esText : enText + '\n\n--- [Español]\n' + esText;
+      }
+
+      function buildWaUrl(message) {
+        return WHATSAPP_BASE + '?text=' + encodeURIComponent(message);
+      }
+
+      function updateAllWhatsAppLinks(lang) {
+        document.querySelectorAll('[data-wa-type]').forEach(function (el) {
+          const type = el.getAttribute('data-wa-type');
+          let pair = WA_TEMPLATES.general;
+
+          if (type === 'corridor') {
+            pair = WA_TEMPLATES.corridors[el.getAttribute('data-wa-key')] || WA_TEMPLATES.general;
+          }
+
+          el.setAttribute('href', buildWaUrl(formatWhatsAppMessage(pair.en, pair.es, lang)));
+        });
+      }
+
+      function formatLocalizedDate(dateObj, lang) {
+        const cfg = CALENDAR_I18N[lang];
+        const m = cfg.shortMonths[dateObj.getMonth()];
+        const d = dateObj.getDate();
+        const y = dateObj.getFullYear();
+        return lang === 'es' ? d + ' ' + m + ' ' + y : m + ' ' + d + ', ' + y;
+      }
+
+      function formatLocalKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function renderFaresTable() {
+        const list = document.getElementById('fares-list');
+        if (!list) return;
+
+        const q = fareSearchQuery.trim().toLowerCase();
+        const filtered = SOUTH_SIDE_FARES.filter(function (row) {
+          if (!q) return true;
+          return row.en.toLowerCase().includes(q) || row.es.toLowerCase().includes(q) || row.fare.toLowerCase().includes(q);
+        });
+
+        if (!filtered.length) {
+          list.innerHTML =
+            '<div class="p-6 text-center text-sm text-jungle/65">' +
+              I18N[currentLang].fares_empty +
+            '</div>';
+          return;
+        }
+
+        list.innerHTML = filtered.map(function (row) {
+          const label = row[currentLang];
+          const enMsg = 'Hi Carlos! I need a tuk tuk to ' + row.en + ' (South Side reference fare: ' + row.fare + ').';
+          const esMsg = '¡Hola Carlos! Necesito un tuk tuk hacia ' + row.es + ' (tarifa diurna de referencia: ' + row.fare + ').';
+          const href = buildWaUrl(formatWhatsAppMessage(enMsg, esMsg, currentLang));
+
+          return (
+            '<div class="p-4 sm:px-6 flex items-center justify-between gap-3 hover:bg-cream/80 transition-colors">' +
+              '<div class="min-w-0 pr-2">' +
+                '<p class="text-sm sm:text-base font-bold text-jungle leading-snug">' + label + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2.5 sm:gap-4 shrink-0">' +
+                '<span class="font-mono text-sm sm:text-base font-bold text-jungle bg-tuktuk-soft border border-tuktuk/60 px-2.5 py-1 rounded-lg">' + row.fare + '</span>' +
+                '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">' +
+                  '<span>' + I18N[currentLang].fares_cta + '</span>' +
+                  '<span aria-hidden="true">→</span>' +
+                '</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function filterFares(value) {
+        fareSearchQuery = value || '';
+        renderFaresTable();
+      }
+
+      function renderRoutePicker() {
+        const container = document.getElementById('route-options');
+        const current = ROUTE_OPTIONS.find(function (o) { return o.id === selectedRoute; }) || ROUTE_OPTIONS[0];
+
+        document.getElementById('route-display-tag').textContent = current.tag;
+        document.getElementById('route-display-text').textContent = current[currentLang].label;
+
+        container.innerHTML = ROUTE_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedRoute;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectRoute(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-tuktuk ' + (isSelected ? 'bg-tuktuk-soft/70 border-tuktuk-dark' : 'border-borderwarm hover:bg-cream hover:border-tuktuk-dark/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[54px] text-center px-2 py-1 rounded-md bg-jungle text-tuktuk font-mono text-[10px] font-bold tracking-wider shrink-0">' + opt.tag + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-bold text-jungle leading-tight">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-jungle/65 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-jungle text-tuktuk shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPaxPicker() {
+        const container = document.getElementById('pax-options');
+        const current = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+
+        document.getElementById('pax-display-text').textContent = current[currentLang].label;
+
+        container.innerHTML = PAX_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedPax;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectPax(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-tuktuk ' + (isSelected ? 'bg-tuktuk-soft/70 border-tuktuk-dark' : 'border-borderwarm hover:bg-cream hover:border-tuktuk-dark/60') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[54px] text-center px-2 py-1 rounded-md bg-jungle text-tuktuk font-mono text-[10px] font-bold tracking-wider shrink-0">' + opt.badge + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-bold text-jungle leading-tight">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-jungle/65 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-jungle text-tuktuk shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderDateDisplay() {
+        const el = document.getElementById('date-display-text');
+        if (selectedDate) {
+          el.textContent = formatLocalizedDate(selectedDate, currentLang);
+          el.classList.remove('text-jungle/60', 'font-medium');
+          el.classList.add('text-jungle', 'font-bold');
+        } else {
+          el.textContent = CALENDAR_I18N[currentLang].placeholder;
+          el.classList.remove('text-jungle', 'font-bold');
+          el.classList.add('text-jungle/60', 'font-medium');
+        }
+      }
+
+      function renderCalendar() {
+        const cfg = CALENDAR_I18N[currentLang];
+        document.getElementById('cal-month-label').textContent = cfg.months[calViewMonth] + ' ' + calViewYear;
+
+        const isCurrentMonth = calViewYear === todayLocal.getFullYear() && calViewMonth === todayLocal.getMonth();
+        document.getElementById('cal-prev').disabled = isCurrentMonth;
+
+        document.getElementById('cal-weekdays').innerHTML = cfg.weekdays.map(function (w) {
+          return '<span class="text-center font-mono text-[11px] font-bold uppercase tracking-wider text-jungle-emerald py-1">' + w + '</span>';
+        }).join('');
+
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        const selectedKey = selectedDate ? formatLocalKey(selectedDate) : null;
+        const todayKey = formatLocalKey(todayLocal);
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<span class="aspect-square"></span>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(calViewYear, calViewMonth, day);
+          const cellKey = formatLocalKey(cellDate);
+          const isPast = cellDate < todayLocal;
+          const isToday = cellKey === todayKey;
+          const isSelected = cellKey === selectedKey;
+
+          let cls = 'aspect-square rounded-lg font-mono text-xs font-bold flex items-center justify-center border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-tuktuk ';
+          if (isPast) {
+            cls += 'border-transparent text-jungle/25 cursor-not-allowed';
+          } else if (isSelected) {
+            cls += 'bg-jungle text-tuktuk border-jungle';
+          } else if (isToday) {
+            cls += 'border-tuktuk-dark bg-tuktuk-soft text-jungle hover:bg-tuktuk';
+          } else {
+            cls += 'border-transparent text-jungle hover:bg-cream hover:border-tuktuk-dark';
+          }
+
+          html +=
+            '<button type="button" class="' + cls + '"' +
+            (isPast ? ' disabled' : ' onclick="StudioMogli.selectCalendarDate(' + calViewYear + ',' + calViewMonth + ',' + day + ')"') +
+            ' aria-pressed="' + isSelected + '">' + day + '</button>';
+        }
+
+        document.getElementById('cal-days').innerHTML = html;
+      }
+
+      function closeAllPickers(restoreFocus) {
+        const previousPicker = activePicker;
+
+        ['route', 'pax', 'date'].forEach(function (name) {
+          const sheet = document.getElementById('sm-' + name + '-sheet');
+          const trigger = document.getElementById('trigger-' + name);
+          if (sheet) sheet.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+
+        document.body.classList.remove('overflow-hidden');
+        activePicker = null;
+
+        if (restoreFocus && previousPicker) {
+          const trigger = document.getElementById('trigger-' + previousPicker);
+          if (trigger) trigger.focus();
+        }
+      }
+
+      function openPicker(name) {
+        if (activePicker === name) {
+          closeAllPickers(true);
+          return;
+        }
+
+        closeAllPickers(false);
+
+        const sheet = document.getElementById('sm-' + name + '-sheet');
+        const trigger = document.getElementById('trigger-' + name);
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (!sheet || !trigger || !backdrop) return;
+
+        if (name === 'date') {
+          if (selectedDate) {
+            calViewYear = selectedDate.getFullYear();
+            calViewMonth = selectedDate.getMonth();
+          } else {
+            calViewYear = todayLocal.getFullYear();
+            calViewMonth = todayLocal.getMonth();
+          }
+          renderCalendar();
+        }
+
+        backdrop.classList.add('is-open');
+        sheet.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activePicker = name;
+
+        window.requestAnimationFrame(function () {
+          const selectedOpt = sheet.querySelector('[aria-selected="true"]') || sheet.querySelector('button:not([disabled])');
+          if (selectedOpt) selectedOpt.focus({ preventScroll: true });
+        });
+      }
+
+      function selectRoute(id) {
+        selectedRoute = id;
+        renderRoutePicker();
+        closeAllPickers(true);
+      }
+
+      function selectPax(id) {
+        selectedPax = id;
+        renderPaxPicker();
+        closeAllPickers(true);
+      }
+
+      function changeCalendarMonth(delta) {
+        const nextDate = new Date(calViewYear, calViewMonth + delta, 1);
+        const minMonth = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), 1);
+        if (nextDate < minMonth) return;
+        calViewYear = nextDate.getFullYear();
+        calViewMonth = nextDate.getMonth();
+        renderCalendar();
+      }
+
+      function selectCalendarDate(y, m, d) {
+        selectedDate = new Date(y, m, d);
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function selectTodayDate() {
+        selectedDate = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate());
+        calViewYear = todayLocal.getFullYear();
+        calViewMonth = todayLocal.getMonth();
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function clearSelectedDate() {
+        selectedDate = null;
+        renderDateDisplay();
+        renderCalendar();
+        closeAllPickers(true);
+      }
+
+      function showFallback(imgEl) {
+        imgEl.style.display = 'none';
+        const fallback = imgEl.parentElement.querySelector('.sm-img-fallback');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      function setLanguage(lang, persist) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        if (persist) saveStoredLang(lang);
+
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+        });
+
+        const esBtn = document.getElementById('btn-lang-es');
+        const enBtn = document.getElementById('btn-lang-en');
+
+        if (lang === 'es') {
+          esBtn.className = 'px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors bg-tuktuk text-jungle';
+          enBtn.className = 'px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white';
+        } else {
+          enBtn.className = 'px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors bg-tuktuk text-jungle';
+          esBtn.className = 'px-2.5 py-1.5 rounded-md font-mono text-[11px] font-bold tracking-wider transition-colors text-white/75 hover:text-white';
+        }
+        esBtn.setAttribute('aria-pressed', String(lang === 'es'));
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+
+        renderRoutePicker();
+        renderPaxPicker();
+        renderDateDisplay();
+        renderCalendar();
+        renderFaresTable();
+        updateAllWhatsAppLinks(lang);
+      }
+
+      function init() {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        setLanguage(detectInitialLanguage(), false);
+
+        const form = document.getElementById('quick-ride-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            closeAllPickers(false);
+
+            try {
+              const routeObj = ROUTE_OPTIONS.find(function (o) { return o.id === selectedRoute; }) || ROUTE_OPTIONS[0];
+              const paxObj = PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+
+              const enDate = selectedDate ? '\n• Date: ' + formatLocalizedDate(selectedDate, 'en') : '';
+              const esDate = selectedDate ? '\n• Fecha: ' + formatLocalizedDate(selectedDate, 'es') : '';
+
+              const enText =
+                'Hi Carlos! I need a tuk tuk ride in Puerto Viejo:\n' +
+                '• Destination: ' + routeObj.en.label + '\n' +
+                '• Passengers & Gear: ' + paxObj.en.label + enDate;
+
+              const esText =
+                '¡Hola Carlos! Necesito un viaje en tuk tuk en Puerto Viejo:\n' +
+                '• Destino: ' + routeObj.es.label + '\n' +
+                '• Pasajeros y Equipaje: ' + paxObj.es.label + esDate;
+
+              window.open(buildWaUrl(formatWhatsAppMessage(enText, esText, currentLang)), '_blank', 'noopener,noreferrer');
+            } catch (_) {
+              const fallback = formatWhatsAppMessage(WA_TEMPLATES.general.en, WA_TEMPLATES.general.es, currentLang);
+              window.open(buildWaUrl(fallback), '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            closeAllPickers(true);
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!activePicker) return;
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAllPickers(true);
+            return;
+          }
+
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (activePicker === 'route' || activePicker === 'pax')) {
+            const list = document.getElementById(activePicker + '-options');
+            if (!list) return;
+            const opts = Array.from(list.querySelectorAll('[role="option"]'));
+            if (!opts.length) return;
+            e.preventDefault();
+            const idx = opts.indexOf(document.activeElement);
+            const nextIdx = e.key === 'ArrowDown'
+              ? (idx + 1) % opts.length
+              : (idx - 1 + opts.length) % opts.length;
+            opts[nextIdx].focus();
+          }
+        });
+
+        document.querySelectorAll('[data-media-guard]').forEach(function (el) {
+          el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLanguage: setLanguage,
+        openPicker: openPicker,
+        closeAllPickers: function () { closeAllPickers(true); },
+        selectRoute: selectRoute,
+        selectPax: selectPax,
+        changeCalendarMonth: changeCalendarMonth,
+        selectCalendarDate: selectCalendarDate,
+        selectTodayDate: selectTodayDate,
+        clearSelectedDate: clearSelectedDate,
+        filterFares: filterFares,
+        showFallback: showFallback
+      };
+    })();
+  </script>
+</body>
+</html>
